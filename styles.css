@@ -430,3 +430,12 @@ footer p {
   .card { transition: none; }
   .card:hover { transform: none; }
 }
+
+.experience-bullets {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--body);
+  font-size: 0.94rem;
+}
