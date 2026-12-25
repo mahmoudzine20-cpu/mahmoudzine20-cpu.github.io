@@ -4,14 +4,17 @@
    --------------------------------------------------------------- */
 
 :root {
-  --accent: #1f4d46;
-  --accent-soft: #edf3f1;
-  --ink: #15181c;
-  --body: #3a4048;
-  --muted: #6c7480;
-  --line: #e7e5e0;
-  --tile: #f4f3ef;
-  --paper-alt: #f8f7f4;
+  color-scheme: dark;
+  --accent: #7ad4b6;
+  --accent-soft: #1b3a33;
+  --bg: #0f1216;
+  --band: #15191f;
+  --card: #1a1f27;
+  --plate: #1e242c;
+  --ink: #eef1f5;
+  --body: #c2c8d2;
+  --muted: #8d95a3;
+  --line: #262c35;
   --max-width: 1080px;
   --radius: 10px;
 }
@@ -24,7 +27,7 @@ section[id] { scroll-margin-top: 78px; }
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -57,7 +60,7 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(15, 18, 22, 0.85);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -118,8 +121,8 @@ button:focus-visible {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
-  background: var(--tile);
-  box-shadow: 0 0 0 1px rgba(21, 24, 28, 0.08), 0 20px 40px -16px rgba(21, 24, 28, 0.34);
+  background: var(--plate);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 40px -16px rgba(0, 0, 0, 0.55);
 }
 
 @media (max-width: 780px) {
@@ -175,7 +178,7 @@ button:focus-visible {
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: #0b1512;
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
@@ -185,7 +188,7 @@ button:focus-visible {
 .btn:hover { filter: brightness(1.1); }
 
 .btn-ghost {
-  background: #fff;
+  background: transparent;
   border-color: var(--line);
   color: var(--ink);
 }
@@ -205,8 +208,8 @@ button:focus-visible {
 }
 
 .section--tint {
-  background: var(--paper-alt);
-  box-shadow: 0 0 0 100vmax var(--paper-alt);
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
   clip-path: inset(0 -100vmax);
 }
 
@@ -247,33 +250,31 @@ button:focus-visible {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--card);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: #d8d5cf;
-  box-shadow: 0 12px 26px rgba(21, 24, 28, 0.08);
+  border-color: #39414d;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
 }
 
 .shot {
   display: block;
   aspect-ratio: 16 / 10;
   padding: 10px;
-  background: var(--tile);
+  background: var(--plate);
   border-bottom: 1px solid var(--line);
 }
-
-/* The pizza Power BI shot is 700x464, so its frame takes the image's own
-   ratio instead of 16/10; a white plate lets its white edges reach the frame. */
-.shot--fit { background: #fff; }
 
 .shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
 .card-body {
