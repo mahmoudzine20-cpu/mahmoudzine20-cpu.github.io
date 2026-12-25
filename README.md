@@ -13,7 +13,7 @@ Everything uses relative paths, so `index.html` works when you double-click it a
 
 ## Before you publish
 
-Nothing needs editing. All four project cards show a real dashboard screenshot, and the three contact links are the real ones:
+Nothing needs editing. All five project cards show a real dashboard screenshot, and the three contact links are the real ones:
 - Email: `mahmoudzine20@gmail.com`
 - LinkedIn: `https://www.linkedin.com/in/mahmoud-zine-2003b638b`
 - GitHub: `https://github.com/mahmoudzine20-cpu`
