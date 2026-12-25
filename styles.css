@@ -265,6 +265,10 @@ button:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
+/* The pizza Power BI shot is 700x464, so its frame takes the image's own
+   ratio instead of 16/10; a white plate lets its white edges reach the frame. */
+.shot--fit { background: #fff; }
+
 .shot img {
   display: block;
   width: 100%;
