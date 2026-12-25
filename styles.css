@@ -229,6 +229,27 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -14px 0 26px;
+  padding: 5px 12px 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--body);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.availability-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
