@@ -4,15 +4,16 @@
    --------------------------------------------------------------- */
 
 :root {
-  --accent: #4338ca;
-  --accent-soft: #eef2ff;
-  --ink: #0f172a;
-  --body: #334155;
-  --muted: #64748b;
-  --line: #e5e7eb;
-  --tile: #f6f7fb;
+  --accent: #1f4d46;
+  --accent-soft: #edf3f1;
+  --ink: #15181c;
+  --body: #3a4048;
+  --muted: #6c7480;
+  --line: #e7e5e0;
+  --tile: #f4f3ef;
+  --paper-alt: #f8f7f4;
   --max-width: 1080px;
-  --radius: 14px;
+  --radius: 10px;
 }
 
 * { box-sizing: border-box; }
@@ -118,7 +119,7 @@ button:focus-visible {
   object-fit: cover;
   border-radius: 50%;
   background: var(--tile);
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 20px 40px -16px rgba(15, 23, 42, 0.4);
+  box-shadow: 0 0 0 1px rgba(21, 24, 28, 0.08), 0 20px 40px -16px rgba(21, 24, 28, 0.34);
 }
 
 @media (max-width: 780px) {
@@ -203,6 +204,12 @@ button:focus-visible {
   border-top: 1px solid var(--line);
 }
 
+.section--tint {
+  background: var(--paper-alt);
+  box-shadow: 0 0 0 100vmax var(--paper-alt);
+  clip-path: inset(0 -100vmax);
+}
+
 .section h2 {
   margin: 0 0 24px;
   color: var(--accent);
@@ -246,8 +253,8 @@ button:focus-visible {
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: #d6dae3;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  border-color: #d8d5cf;
+  box-shadow: 0 12px 26px rgba(21, 24, 28, 0.08);
 }
 
 .shot {
