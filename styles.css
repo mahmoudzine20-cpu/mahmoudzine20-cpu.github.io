@@ -25,6 +25,7 @@
   --shadow: rgba(0, 0, 0, 0.55);
   --card-shadow: rgba(0, 0, 0, 0.45);
   --card-glow: rgba(122, 212, 182, 0.09);
+  --hero-glow: rgba(122, 212, 182, 0.10);
   --max-width: 1080px;
   --radius: 10px;
 }
@@ -49,6 +50,7 @@
   --shadow: rgba(23, 25, 29, 0.18);
   --card-shadow: rgba(23, 25, 29, 0.08);
   --card-glow: rgba(31, 77, 70, 0.07);
+  --hero-glow: rgba(31, 77, 70, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -551,7 +553,8 @@ footer p {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
-  .card:hover { transform: none; }
+  .card:hover,
+  .card:focus-within { transform: none; }
 }
 
 .experience-bullets {
@@ -690,6 +693,57 @@ html.js [data-reveal].is-in {
 .shot img { transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1); }
 .card:hover .shot img { transform: scale(1.02); }
 
+/* ---------- hero: a glow that follows the pointer ---------- */
+
+.hero { position: relative; }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(340px circle at var(--hx, 62%) var(--hy, 40%), var(--hero-glow), transparent 70%);
+}
+
+.hero.is-live::before { opacity: 1; }
+
+.hero-inner,
+.hero > .stats { position: relative; z-index: 1; }
+
+.hero-photo img {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.hero.is-live .hero-photo img {
+  transform: translate3d(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 7px), 0);
+}
+
+/* ---------- page load ---------- */
+
+@keyframes loadIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.js .hero .eyebrow,
+.js .hero h1,
+.js .hero .lede,
+.js .hero .availability,
+.js .hero-actions,
+.js .hero-photo {
+  animation: loadIn 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.js .hero .eyebrow { animation-delay: 0.02s; }
+.js .hero h1 { animation-delay: 0.08s; }
+.js .hero-photo { animation-delay: 0.1s; }
+.js .hero .lede { animation-delay: 0.14s; }
+.js .hero .availability { animation-delay: 0.2s; }
+.js .hero-actions { animation-delay: 0.26s; }
+
 @media (max-width: 620px) {
   .stats {
     grid-template-columns: 1fr;
@@ -741,6 +795,14 @@ html.js [data-reveal].is-in {
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .card::after { display: none; }
+  .hero::before { display: none; }
+  .hero.is-live .hero-photo img { transform: none; }
+  .js .hero .eyebrow,
+  .js .hero h1,
+  .js .hero .lede,
+  .js .hero .availability,
+  .js .hero-actions,
+  .js .hero-photo { animation: none; }
   .shot img { transition: none; }
   .card:hover .shot img { transform: none; }
   .site-header nav a::after { transition: none; }
