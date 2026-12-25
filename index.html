@@ -125,7 +125,11 @@
         </a>
         <div class="card-body">
           <h3>Retail Sales Analysis Dashboard</h3>
-          <p class="desc">A retail chain needed one page that showed where 2025 sales and profit came from. The report breaks performance down by product category, customer region and store type, and sets each region against last year so growth is visible at a glance.</p>
+          <ul class="story">
+            <li><span class="story-label">Problem</span>A retail chain's 2025 sales sat in one flat table, so nothing showed which categories, regions or store types drove growth against last year.</li>
+            <li><span class="story-label">What I did</span>Modeled a star schema (one fact table, four dimensions) and built a one-page Power BI report: KPI cards, monthly sales against last year, a category ranking, a region matrix with YoY % and a store-type donut.</li>
+            <li><span class="story-label">Result</span>Reads 4,545M EGP at a 24% profit margin and 15.99% growth, with Electronics at about half of all sales and every region up 15% to 17%.</li>
+          </ul>
           <ul class="tools">
             <li>Power BI</li>
             <li>Star schema</li>
@@ -141,7 +145,11 @@
         </a>
         <div class="card-body">
           <h3>Customer Churn Analytics</h3>
-          <p class="desc">A subscription business needed to know who was leaving and why before it hit recurring revenue. This dashboard tracks churn rate and revenue impact, then breaks churn down by service calls, churn category and reason, state and age group.</p>
+          <ul class="story">
+            <li><span class="story-label">Problem</span>A subscription business could see that customers were leaving, but not who was leaving or why, so retention work had no target.</li>
+            <li><span class="story-label">What I did</span>Built a one-page Power BI report on customer-level data: six measures for churn and revenue, then churn broken down by service calls, category, reason, state on a map and age group, with contract, state and group slicers.</li>
+            <li><span class="story-label">Result</span>Puts churn at 26.86% (1,796 of 6,687 customers) and shows the rate climbing from 8.9% at zero service calls to over 87% at three, with competitor offers the largest category at 44.82%.</li>
+          </ul>
           <ul class="tools">
             <li>Power BI</li>
             <li>DAX measures</li>
@@ -157,7 +165,11 @@
         </a>
         <div class="card-body">
           <h3>Pizza Sales Dashboard (Power BI + SQL)</h3>
-          <p class="desc">The same pizza shop order data, built as a SQL Server and Power BI project. Seventeen T-SQL views do the aggregation in the database: revenue, average order value, pizzas per order, daily and monthly order trends, category and size mix, and the top and bottom five sellers. A two-page report presents them, one page of KPIs and trends and one page of best and worst sellers.</p>
+          <ul class="story">
+            <li><span class="story-label">Problem</span>A pizza shop's order data needed the questions a manager asks first, and the aggregation had to be reusable rather than rebuilt inside the report.</li>
+            <li><span class="story-label">What I did</span>Wrote the whole aggregation layer as 17 T-SQL views in SQL Server (KPIs, weekday and month trends, share of total by category and size, top and bottom five by revenue, quantity and orders), then built a two-page Power BI report that only reads those views.</li>
+            <li><span class="story-label">Result</span>Shows 817.86K in revenue across 21K orders, split evenly across the four categories (23.68% to 26.91%), with The Thai Chicken Pizza leading at 43.43K against The Brie Carre at 11.59K.</li>
+          </ul>
           <ul class="tools">
             <li>Power BI</li>
             <li>SQL Server</li>
@@ -173,7 +185,11 @@
         </a>
         <div class="card-body">
           <h3>Pizza Sales Excel Dashboard</h3>
-          <p class="desc">A pizza shop's order data sat across four related tables and could not be read at a glance. The workbook cleans it in Power Query, models a star schema in Power Pivot, and presents one page of sales, category and size mix, monthly and weekday order patterns, and the best and worst sellers.</p>
+          <ul class="story">
+            <li><span class="story-label">Problem</span>A pizza shop's orders sat across four related tables and the raw rows carried inconsistent types and text, so nothing could be read at a glance.</li>
+            <li><span class="story-label">What I did</span>Cleaned and typed the data in Power Query, modeled a star schema in Power Pivot with DAX measures, then built one dashboard page from pivot tables with category and size slicers and a date timeline.</li>
+            <li><span class="story-label">Result</span>Reports $8,436 in sales across 499 orders, with large pizzas at 48% of sales, June the peak month at 54 orders and Friday the busiest day at 91.</li>
+          </ul>
           <ul class="tools">
             <li>Excel</li>
             <li>Power Query</li>
@@ -190,7 +206,11 @@
         </a>
         <div class="card-body">
           <h3>TechHub Sales Analytics</h3>
-          <p class="desc">A year of sales data arrived as separate customer, product and monthly order files with mixed date formats, casing and types. The project cleans and combines all of it in Power Query, models it in Power Pivot, and builds an Excel dashboard covering revenue, orders, category mix, top products and performance by governorate.</p>
+          <ul class="story">
+            <li><span class="story-label">Problem</span>A year of sales data arrived as separate customer, product and monthly order files, with mixed date formats, inconsistent casing, text in numeric fields and missing values.</li>
+            <li><span class="story-label">What I did</span>Cleaned and combined every file in Power Query, including rebuilding broken dates from the file name and the date parts, modeled a star schema in Power Pivot with a calendar table, and built an Excel dashboard with slicers and a timeline.</li>
+            <li><span class="story-label">Result</span>Reports $101.1M in sales from 19,594 orders and 108,120 units, with Clothing the top category at 29% of revenue and the five governorates within about 2.3M of each other.</li>
+          </ul>
           <ul class="tools">
             <li>Excel</li>
             <li>Power Query (M)</li>
