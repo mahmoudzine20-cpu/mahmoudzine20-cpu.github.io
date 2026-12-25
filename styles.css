@@ -3,6 +3,8 @@
    One accent colour, system fonts, no build step, no dependencies.
    --------------------------------------------------------------- */
 
+/* Dark is the default. The light set is a warm paper, never pure white;
+   both sets carry the same token names, so every rule below is written once. */
 :root {
   color-scheme: dark;
   --accent: #7ad4b6;
@@ -15,8 +17,36 @@
   --body: #c2c8d2;
   --muted: #8d95a3;
   --line: #262c35;
+  --line-strong: #39414d;
+  --header: rgba(15, 18, 22, 0.85);
+  --btn-ink: #0b1512;
+  --img-ring: rgba(255, 255, 255, 0.09);
+  --photo-ring: rgba(255, 255, 255, 0.08);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --card-shadow: rgba(0, 0, 0, 0.45);
   --max-width: 1080px;
   --radius: 10px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --accent: #1f4d46;
+  --accent-soft: #e6efe9;
+  --bg: #f6f4ef;
+  --band: #efebe3;
+  --card: #fcfaf6;
+  --plate: #ece7de;
+  --ink: #17191d;
+  --body: #3b4149;
+  --muted: #6a717c;
+  --line: #e0dbd1;
+  --line-strong: #cfc9be;
+  --header: rgba(246, 244, 239, 0.88);
+  --btn-ink: #ffffff;
+  --img-ring: rgba(23, 25, 29, 0.10);
+  --photo-ring: rgba(23, 25, 29, 0.08);
+  --shadow: rgba(23, 25, 29, 0.18);
+  --card-shadow: rgba(23, 25, 29, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -60,7 +90,7 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(15, 18, 22, 0.85);
+  background: var(--header);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -95,6 +125,40 @@ button:focus-visible {
 
 .site-header nav a:hover { color: var(--accent); }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.theme-toggle svg { display: block; }
+
+.theme-toggle .icon-moon { display: none; }
+
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
 /* ---------- hero ---------- */
 
 .hero {
@@ -122,7 +186,7 @@ button:focus-visible {
   object-fit: cover;
   border-radius: 50%;
   background: var(--plate);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 40px -16px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1px var(--photo-ring), 0 20px 40px -16px var(--shadow);
 }
 
 @media (max-width: 780px) {
@@ -178,7 +242,7 @@ button:focus-visible {
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--accent);
-  color: #0b1512;
+  color: var(--btn-ink);
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
@@ -256,8 +320,8 @@ button:focus-visible {
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: #39414d;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  border-color: var(--line-strong);
+  box-shadow: 0 12px 26px var(--card-shadow);
 }
 
 .shot {
@@ -274,7 +338,7 @@ button:focus-visible {
   height: 100%;
   object-fit: contain;
   border-radius: 5px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 1px var(--img-ring);
 }
 
 .card-body {
