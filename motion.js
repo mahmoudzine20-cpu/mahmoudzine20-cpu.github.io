@@ -364,17 +364,17 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 90);
-    var camBase = { y: 9.0, z: 12.4 };
+    var camBase = { y: 8.2, z: 9.6 };
     camera.position.set(0, camBase.y, camBase.z);
     camera.lookAt(0, 0.2, 0);
-    scene.fog = new THREE.Fog(new THREE.Color(palette3d().bg), 14, 27);
+    scene.fog = new THREE.Fog(new THREE.Color(palette3d().bg), 12, 24);
 
     var group = new THREE.Group();
     group.rotation.y = -0.18;
     scene.add(group);
 
-    var N = 10, gap = 1.05, total = N * N;
-    var geo = new THREE.BoxGeometry(0.4, 1, 0.4);
+    var N = 8, gap = 1.15, total = N * N;
+    var geo = new THREE.BoxGeometry(0.52, 1, 0.52);
     geo.translate(0, 0.5, 0);
 
     var look = palette3d();
@@ -496,7 +496,7 @@
     host.classList.add('is-ready');
 
     /* fade the scene in ourselves: a stalled CSS transition must not leave it at zero */
-    var target = root.getAttribute('data-theme') === 'light' ? 0.34 : 0.44;
+    var target = root.getAttribute('data-theme') === 'light' ? 0.42 : 0.55;
     var fadeStart = 0;
     (function fade(now) {
       if (!fadeStart) fadeStart = now;
