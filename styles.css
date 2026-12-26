@@ -7,50 +7,54 @@
    both sets carry the same token names, so every rule below is written once. */
 :root {
   color-scheme: dark;
-  --accent: #7ad4b6;
-  --accent-soft: #1b3a33;
-  --bg: #0f1216;
-  --band: #15191f;
-  --card: #1a1f27;
-  --plate: #1e242c;
-  --ink: #eef1f5;
-  --body: #c2c8d2;
-  --muted: #8d95a3;
-  --line: #262c35;
-  --line-strong: #39414d;
-  --header: rgba(15, 18, 22, 0.85);
-  --btn-ink: #0b1512;
-  --img-ring: rgba(255, 255, 255, 0.09);
-  --photo-ring: rgba(255, 255, 255, 0.08);
-  --shadow: rgba(0, 0, 0, 0.55);
-  --card-shadow: rgba(0, 0, 0, 0.45);
-  --card-glow: rgba(122, 212, 182, 0.09);
-  --hero-glow: rgba(122, 212, 182, 0.10);
+  --accent: #6ea8ff;
+  --accent-2: #38bdf8;
+  --grad: linear-gradient(96deg, #6ea8ff 0%, #38bdf8 52%, #a78bfa 100%);
+  --accent-soft: #14213a;
+  --bg: #08090d;
+  --band: #0c0e14;
+  --card: #101319;
+  --plate: #151922;
+  --ink: #eef2f8;
+  --body: #b7c0cf;
+  --muted: #7c8798;
+  --line: #1c2130;
+  --line-strong: #2b3242;
+  --header: rgba(8, 9, 13, 0.82);
+  --btn-ink: #08101f;
+  --img-ring: rgba(255, 255, 255, 0.08);
+  --photo-ring: rgba(255, 255, 255, 0.07);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --card-shadow: rgba(2, 6, 23, 0.55);
+  --card-glow: rgba(110, 168, 255, 0.10);
+  --hero-glow: rgba(56, 130, 246, 0.14);
   --max-width: 1080px;
   --radius: 10px;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --accent: #1f4d46;
-  --accent-soft: #e6efe9;
-  --bg: #f6f4ef;
-  --band: #efebe3;
-  --card: #fcfaf6;
-  --plate: #ece7de;
-  --ink: #17191d;
-  --body: #3b4149;
-  --muted: #6a717c;
-  --line: #e0dbd1;
-  --line-strong: #cfc9be;
-  --header: rgba(246, 244, 239, 0.88);
+  --accent: #1f5fd0;
+  --accent-2: #0e7490;
+  --grad: linear-gradient(96deg, #1f5fd0 0%, #0e7490 55%, #6d28d9 100%);
+  --accent-soft: #e6edfb;
+  --bg: #f7f8fb;
+  --band: #eef1f7;
+  --card: #ffffff;
+  --plate: #e9edf5;
+  --ink: #0c1220;
+  --body: #39435a;
+  --muted: #5f6b85;
+  --line: #e1e6f0;
+  --line-strong: #ccd4e3;
+  --header: rgba(247, 248, 251, 0.88);
   --btn-ink: #ffffff;
-  --img-ring: rgba(23, 25, 29, 0.10);
-  --photo-ring: rgba(23, 25, 29, 0.08);
-  --shadow: rgba(23, 25, 29, 0.18);
-  --card-shadow: rgba(23, 25, 29, 0.08);
-  --card-glow: rgba(31, 77, 70, 0.07);
-  --hero-glow: rgba(31, 77, 70, 0.07);
+  --img-ring: rgba(12, 18, 32, 0.10);
+  --photo-ring: rgba(12, 18, 32, 0.08);
+  --shadow: rgba(12, 18, 32, 0.18);
+  --card-shadow: rgba(12, 18, 32, 0.08);
+  --card-glow: rgba(31, 95, 208, 0.08);
+  --hero-glow: rgba(31, 95, 208, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -989,4 +993,318 @@ html.js [data-reveal] {
   .brand { transition: none; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- 3D shell: intro, hero scene, smooth scroll ---------- */
+
+/* Lenis drives the scroll, so the browser's own smoothing steps aside */
+html.lenis,
+html.lenis body { scroll-behavior: auto; }
+
+/* the intro card: name, a line that fills, and a way out */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease 0.8s;
+}
+
+.intro.is-done {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease 0.8s;
+  opacity: 0;
+}
+
+.intro-inner { text-align: center; }
+
+.intro-name span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em);
+  animation: intro-letter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 34ms);
+}
+
+@keyframes intro-letter { to { opacity: 1; transform: translateY(0); } }
+
+.intro-name {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.intro-sub {
+  margin: 6px 0 18px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.intro-bar {
+  display: block;
+  width: 168px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.intro-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: intro-fill 1.35s cubic-bezier(0.35, 0.7, 0.25, 1) forwards;
+}
+
+@keyframes intro-fill { to { transform: scaleX(1); } }
+
+.intro-skip {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--body);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.intro-skip:hover { color: var(--ink); border-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
+
+/* the field reads better when it is allowed a little more presence */
+
+/* ---------- the motion layer: cursor, cycling line, statement, marquee ---------- */
+
+/* a dot and a lagging ring, only on a precise pointer, only while scripts run */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.18s ease, height 0.18s ease, background-color 0.18s ease;
+}
+
+.cursor-ring.is-hot {
+  width: 50px;
+  height: 50px;
+  background: var(--card-glow);
+}
+
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor .card { cursor: none; }
+
+/* the line under the name that cycles what he works in */
+.role-cycle {
+  margin: -8px 0 22px;
+  min-height: 1.6em;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.role-cycle > span {
+  display: inline-block;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.role-cycle > span.is-out {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* the statement: held while its words build */
+.statement {
+  position: relative;
+  padding: clamp(72px, 11vw, 140px) 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.statement-inner { display: block; }
+
+.statement-kicker {
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.statement-title {
+  max-width: 20ch;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: clamp(1.9rem, 6vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.statement-title .word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.statement-title .word-in { display: inline-block; }
+
+.statement-note {
+  max-width: 54ch;
+  margin: 24px auto 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* a band of the tools he uses, running slowly */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--band);
+  padding: 16px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-group { display: flex; }
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: 0 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.65;
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-ring { display: none; }
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor .card { cursor: auto; }
+  .role-cycle > span { transition: none; }
+  .marquee-track { animation: none; }
+  .statement-title .word { overflow: visible; }
+}
+
+/* ---------- cocktail pass: gradient accent, statement headings, big shots ---------- */
+
+.grad { color: var(--accent); }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* section headings become two-line statements, the second line in the gradient */
+.section > h2 {
+  margin: 0 0 28px;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 4.4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.h2-line { display: block; }
+
+/* the dashboard shots get the room they deserve */
+.shot { aspect-ratio: 16 / 9; padding: 0; }
+.shot img { border-radius: 0; box-shadow: none; }
+
+/* what he actually holds, plus an honest empty slot for certificates */
+.credentials { display: grid; gap: 16px; }
+
+@media (min-width: 760px) { .credentials { grid-template-columns: 1fr 1fr; } }
+
+.cred {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.cred h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 650; }
+.cred p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.cred--empty { border-style: dashed; background: transparent; }
+
+/* the closing block gets a little more air */
+.closing { padding-bottom: 92px; }
+
+/* the one 3D moment: behind the hero photo, fading into the canvas */
+.hero-scene {
+  position: absolute;
+  inset: 6% 0 10% 46%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(70% 80% at 50% 50%, #000 12%, transparent 70%);
+  mask-image: radial-gradient(70% 80% at 50% 50%, #000 12%, transparent 70%);
+}
+
+.hero-scene canvas { display: block; width: 100%; height: 100%; }
+/* the fade in is done in script, so a stalled transition can never leave it invisible */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene { display: none; }
 }

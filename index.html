@@ -39,6 +39,7 @@
   });
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -80,10 +81,12 @@
 <main id="top">
 
   <section class="hero wrap">
+    <div class="hero-scene" id="hero-scene" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-text">
         <p class="eyebrow">Data Analyst</p>
-        <h1>Mahmoud Zain</h1>
+        <h1>Mahmoud <span class="grad">Zain</span></h1>
+        <p class="role-cycle"><span data-roles="Excel &amp; Power Query|SQL Server &amp; T-SQL|Power BI dashboards|Star-schema models">Excel &amp; Power Query</span></p>
         <p class="lede">I build Excel, SQL and Power BI dashboards that turn messy data into clear answers.</p>
         <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to junior data analyst roles</p>
         <div class="hero-actions">
@@ -113,13 +116,28 @@
     </div>
   </section>
 
+  <section class="statement" aria-labelledby="statement-title">
+    <div class="wrap statement-inner">
+      <p class="statement-kicker">How I work</p>
+      <h2 class="statement-title" id="statement-title"><span class="h2-line">Turning messy data</span> <span class="h2-line grad">into clear answers.</span></h2>
+      <p class="statement-note">Excel and Power Query to clean it, a star schema in SQL Server to hold it, Power BI to show it.</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-group"><span class="marquee-item">Excel</span><span class="marquee-item">Power Query</span><span class="marquee-item">SQL Server</span><span class="marquee-item">T-SQL</span><span class="marquee-item">Power BI</span><span class="marquee-item">Star schema</span><span class="marquee-item">Data cleaning</span><span class="marquee-item">KPI reporting</span><span class="marquee-item">Pivot tables</span><span class="marquee-item">DAX</span></span>
+      <span class="marquee-group"><span class="marquee-item">Excel</span><span class="marquee-item">Power Query</span><span class="marquee-item">SQL Server</span><span class="marquee-item">T-SQL</span><span class="marquee-item">Power BI</span><span class="marquee-item">Star schema</span><span class="marquee-item">Data cleaning</span><span class="marquee-item">KPI reporting</span><span class="marquee-item">Pivot tables</span><span class="marquee-item">DAX</span></span>
+    </div>
+  </div>
+
   <section id="about" class="wrap section">
-    <h2 data-reveal>About</h2>
+    <h2 data-reveal><span class="h2-line">About me</span><span class="h2-line grad">and how I got here</span></h2>
     <p data-reveal>I graduated in 2026 with a Very Good grade in Management Information Systems from the Higher Institute of Computers and Information in Tanta. I have more than four years of experience in warehouse and inventory operations at Arabia Group. In the spare-parts warehouse, I use SAP ERP to maintain stock records and process warehouse transactions, and I prepare stock and inventory-movement reports. I use Excel for analysis and reporting, and Power Query to clean and transform data; I also count stock and compare physical quantities with system records. I am looking for roles in junior data analysis, reporting, inventory analysis, or accounting support.</p>
   </section>
 
   <section id="experience" class="wrap section section--tint">
-    <h2 data-reveal>Experience</h2>
+    <h2 data-reveal><span class="h2-line">Experience</span><span class="h2-line grad">in the warehouse</span></h2>
     <div class="project-grid">
       <article class="card" data-reveal>
         <div class="card-body">
@@ -147,7 +165,7 @@
     </div>
   </section>
   <section id="projects" class="wrap section">
-    <h2 data-reveal>Projects</h2>
+    <h2 data-reveal><span class="h2-line">Six projects</span><span class="h2-line grad">built end to end</span></h2>
     <div class="project-grid">
 
       <article class="card" data-reveal>
@@ -294,8 +312,22 @@
     </div>
   </section>
 
+  <section id="credentials" class="wrap section">
+    <h2 data-reveal><span class="h2-line">Credentials</span><span class="h2-line grad">and what backs the work</span></h2>
+    <div class="credentials">
+      <div class="cred" data-reveal>
+        <h3>BSc, Management Information Systems</h3>
+        <p>Higher Institute of Computers and Information, Tanta. Graduated 2026 with a Very Good grade.</p>
+      </div>
+      <div class="cred cred--empty" data-reveal>
+        <h3>Certificates</h3>
+        <p>Nothing listed here yet. This slot fills as certificates are completed, rather than with borrowed badges.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="skills" class="wrap section section--tint">
-    <h2 data-reveal>Skills</h2>
+    <h2 data-reveal><span class="h2-line">Tools I use</span><span class="h2-line grad">to find the signal</span></h2>
     <div class="skills-grid">
       <div class="skill-group" data-reveal>
         <h3>Spreadsheets</h3>
@@ -348,8 +380,8 @@
     </div>
   </section>
 
-  <section id="contact" class="wrap section">
-    <h2 data-reveal>Contact</h2>
+  <section id="contact" class="wrap section closing">
+    <h2 data-reveal><span class="h2-line">Let&#39;s make</span><span class="h2-line grad">something useful</span></h2>
     <div class="contact-list">
 
       <div class="contact-row" data-reveal>
@@ -385,6 +417,10 @@
 </footer>
 
 <script src="site.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="motion.js" defer></script>
 
 </body>
 </html>
