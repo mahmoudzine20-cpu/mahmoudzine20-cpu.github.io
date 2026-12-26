@@ -1,9 +1,10 @@
 # Mahmoud Zain — portfolio site
 
-A single-page portfolio built with plain HTML and CSS. No build step, no dependencies, no external fonts or scripts.
+A portfolio built with plain HTML and CSS: one page for the site and one case-study page. No build step, no dependencies, no external fonts or scripts.
 
 ```
 index.html      the page
+nilebasket.html the NileBasket case study
 styles.css      all styles
 assets/         dashboard screenshots, favicon
 README.md       this file
@@ -13,7 +14,7 @@ Everything uses relative paths, so `index.html` works when you double-click it a
 
 ## Before you publish
 
-Nothing needs editing. All five project cards show a real dashboard screenshot, and the three contact links are the real ones:
+Nothing needs editing. All six project cards show a real dashboard screenshot, and the three contact links are the real ones:
 - Email: `mahmoudzine20@gmail.com`
 - LinkedIn: `https://www.linkedin.com/in/mahmoud-zine-2003b638b`
 - GitHub: `https://github.com/mahmoudzine20-cpu`
