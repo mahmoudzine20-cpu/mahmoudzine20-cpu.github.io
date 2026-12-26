@@ -1293,7 +1293,7 @@ html.has-cursor .card { cursor: none; }
 /* the one 3D moment: behind the hero photo, fading into the canvas */
 .hero-scene {
   position: absolute;
-  inset: 6% 0 10% 46%;
+  inset: 10% 0 18% 52%;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
