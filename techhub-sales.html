@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechHub Sales Analytics | Mahmoud Zain</title>
+<meta name="description" content="A year of orders that arrived as separate monthly CSVs, cleaned in Power Query, modelled as a star schema in Power Pivot and turned into a 101M dollar Excel dashboard.">
+<link rel="canonical" href="https://mahmoudzine20-cpu.github.io/techhub-sales.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Zain">
+<meta property="og:title" content="TechHub Sales Analytics">
+<meta property="og:description" content="A year of orders that arrived as separate monthly CSVs, cleaned in Power Query, modelled as a star schema in Power Pivot and turned into a 101M dollar Excel dashboard.">
+<meta property="og:url" content="https://mahmoudzine20-cpu.github.io/techhub-sales.html">
+<meta property="og:image" content="https://mahmoudzine20-cpu.github.io/assets/techhub-sales.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1170">
+<meta property="og:image:height" content="541">
+<meta property="og:image:alt" content="TechHub Excel dashboard: KPI cards for total sales, quantity, orders and customers, sales by category donut, monthly orders trend, top five products, orders by category pie, sales against quantity by product, sales by governorate and a filter panel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TechHub Sales Analytics">
+<meta name="twitter:description" content="A year of orders that arrived as separate monthly CSVs, cleaned in Power Query, modelled as a star schema in Power Pivot and turned into a 101M dollar Excel dashboard.">
+<meta name="twitter:image" content="https://mahmoudzine20-cpu.github.io/assets/techhub-sales.jpg">
+<script>
+  /* Runs before first paint so a stored light choice never flashes dark. */
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">Mahmoud Zain</a>
+    <div class="header-actions">
+      <nav aria-label="Sections" id="site-nav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.1"/>
+          <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.4 14.3A8.6 8.6 0 0 1 9.7 3.6a8.6 8.6 0 1 0 10.7 10.7Z"/>
+        </svg>
+      </button>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="wrap section case-head">
+    <p class="eyebrow">Case study &middot; Excel</p>
+    <h1>TechHub Sales Analytics</h1>
+    <p class="lede">A year of orders that arrived as separate monthly CSVs, with mixed date formats and text in numeric fields: cleaned in Power Query, modelled as a star schema in Power Pivot, and turned into one Excel dashboard.</p>
+    <div class="case-actions">
+      <a class="btn" href="https://github.com/mahmoudzine20-cpu/TechHub-Sales-Analytics-Excel-Dashboard" target="_blank" rel="noopener">View repository</a>
+      <a class="btn btn-ghost" href="index.html#projects">All projects</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <figure class="case-figure">
+      <img src="assets/techhub-sales.jpg" alt="TechHub Excel dashboard: KPI cards for total sales, quantity, orders and customers, sales by category donut, monthly orders trend, top five products, orders by category pie, sales against quantity by product, sales by governorate and a filter panel." width="1170" height="541" fetchpriority="high">
+      <figcaption>The dashboard. Category and region slicers and a monthly timeline drive every pivot table behind it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section">
+    <h2>The finding</h2>
+    <p class="case-lead">Clothing is 29% of revenue and Toys 25%, yet every category sells a similar number of orders (3,800 to 4,000), so the revenue gap is price, not demand.</p>
+    <p class="case-text">That is the useful finding for a business like this: nobody is losing on demand. The five categories sell in almost equal volume, so the work sits in pricing and margin per unit rather than in chasing more orders in a weak category.</p>
+    <p class="case-text">Regions are just as balanced: Mansoura leads at $21.0M and Alexandria is lowest at $18.7M, a spread of about 2.3M across five governorates. Monthly volume is flat too, between 1,623 and 1,644 orders, so the year has no quiet month to fix.</p>
+  </section>
+
+  <section class="wrap section section--tint">
+    <h2>Key numbers</h2>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">$101.1M</span>
+        <span class="stat-label">in sales from 19,594 orders and 108,120 units, across 300 customers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">29%</span>
+        <span class="stat-label">of revenue from Clothing ($29.1M), ahead of Toys at 25%; Furniture is lowest at 10%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1,623-1,644</span>
+        <span class="stat-label">orders every month of 2024, peaking in December at 1,644</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">3,800-4,000</span>
+        <span class="stat-label">orders per category, so the revenue gap comes from price, not demand</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$21.0M</span>
+        <span class="stat-label">from Mansoura, the top governorate, against $18.7M from Alexandria</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">300</span>
+        <span class="stat-label">customers, 25 products, 5 categories and 5 governorates in the final model</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>How it was built</h2>
+    <ul class="story">
+      <li><span class="story-label">Problem</span>A year of sales data arrived as separate customer, product and monthly order files, with mixed date formats, inconsistent casing, text in numeric fields and missing values, so it could not be analysed as it stood.</li>
+      <li><span class="story-label">What I did</span>Cleaned and combined every file in Power Query, including rebuilding broken dates from the file name and the date parts, modelled a star schema in Power Pivot with a calendar table, and built an Excel dashboard with slicers and a timeline that update every pivot table together.</li>
+      <li><span class="story-label">Result</span>Reports $101.1M in sales from 19,594 orders and 108,120 units, with Clothing the top category at 29% and the five governorates within about 2.3M of each other.</li>
+    </ul>
+    <ul class="tools">
+      <li>Excel</li>
+      <li>Power Query (M)</li>
+      <li>Power Pivot</li>
+      <li>Calendar table</li>
+      <li>Slicers and timeline</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <h2>The model and the pivots</h2>
+    <div class="case-gallery">
+      <figure class="case-figure">
+        <img src="assets/techhub-model.png" alt="Power Pivot diagram view: an Orders fact table connected to Customers, Products and a Calendar table." width="1452" height="741" loading="lazy">
+        <figcaption>The model: one fact table, three dimensions, one-to-many and filtering one way.</figcaption>
+      </figure>
+      <figure class="case-figure">
+        <img src="assets/techhub-pivots.png" alt="Pivot tables behind the dashboard: sales, quantity and orders by category, monthly order counts, and sales by product and governorate." width="930" height="529" loading="lazy">
+        <figcaption>The pivot tables the page is built from: by category, by month, by product and by governorate.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Data and model</h2>
+    <p class="case-text">The fact table holds order lines with customer and product keys and a date; Customers, Products and a Calendar table are the dimensions, with the calendar carrying year, month number, month name and a month-year label so the timeline sorts correctly.</p>
+    <p class="case-text">The cleaning is the part worth reading: the monthly files are combined from a folder, dates arrive in inconsistent order and are rebuilt by taking the part greater than 31 as the year, and a price entered as text is fixed before the type change. The full M code for each query is in the repository, next to the data and the workbook.</p>
+    <div class="case-actions">
+      <a class="btn" href="https://github.com/mahmoudzine20-cpu/TechHub-Sales-Analytics-Excel-Dashboard" target="_blank" rel="noopener">Workbook, data and queries on GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mahmoud Zain. Built with plain HTML and CSS, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    function isLight() { return root.getAttribute('data-theme') === 'light'; }
+    function syncLabel() {
+      if (btn) btn.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    if (btn) {
+      syncLabel();
+      btn.addEventListener('click', function () {
+        if (isLight()) {
+          root.removeAttribute('data-theme');
+          try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+        } else {
+          root.setAttribute('data-theme', 'light');
+          try { localStorage.setItem('theme', 'light'); } catch (e) {}
+        }
+        syncLabel();
+      });
+    }
+
+    var header = document.querySelector('.site-header');
+    var nav = document.getElementById('site-nav');
+    var navBtn = document.getElementById('nav-toggle');
+    function setNav(open) {
+      if (!header || !nav || !navBtn) return;
+      header.classList.toggle('nav-open', open);
+      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    if (nav && navBtn) {
+      navBtn.addEventListener('click', function () {
+        setNav(!header.classList.contains('nav-open'));
+      });
+      nav.addEventListener('click', function (ev) {
+        if (ev.target.tagName === 'A') setNav(false);
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') setNav(false);
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 620) setNav(false);
+      });
+    }
+  })();
+</script>
+</body>
+</html>

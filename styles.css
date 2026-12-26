@@ -912,3 +912,5 @@ html.js .card.is-in:focus-within { transform: translateY(-3px); }
   margin-top: 0;
   padding-top: 0;
 }
+
+.case-gallery > .case-figure:only-child { grid-column: 1 / -1; }

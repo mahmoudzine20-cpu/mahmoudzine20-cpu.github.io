@@ -1,10 +1,12 @@
 # Mahmoud Zain — portfolio site
 
-A portfolio built with plain HTML and CSS: one page for the site and one case-study page. No build step, no dependencies, no external fonts or scripts.
+A portfolio built with plain HTML and CSS: one page for the site and a case-study page for each of the six projects. No build step, no dependencies, no external fonts or scripts.
 
 ```
 index.html      the page
 nilebasket.html the NileBasket case study
+retail-sales.html, customer-churn.html, pizza-powerbi-sql.html,
+pizza-excel.html, techhub-sales.html   the other five case studies
 styles.css      all styles
 assets/         dashboard screenshots, favicon
 README.md       this file
