@@ -914,3 +914,79 @@ html.js .card.is-in:focus-within { transform: translateY(-3px); }
 }
 
 .case-gallery > .case-figure:only-child { grid-column: 1 / -1; }
+
+/* ---------- motion pass: reveals, card links, drift, page changes ---------- */
+
+/* reveals: closer and quicker than the original, so nothing floats */
+html.js [data-reveal] {
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s cubic-bezier(0.2, 0.7, 0.3, 1),
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* the arrow in a card link slides a few pixels on hover */
+.repo-link span { display: inline-block; transition: transform 0.18s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .repo-link span,
+  .card:focus-within .repo-link span { transform: translateX(4px); }
+}
+
+/* touch screens keep the resting state: a tap must not leave a card lifted */
+@media (hover: none) {
+  .card:hover { transform: none; border-color: var(--line); box-shadow: none; }
+  .card:hover .shot img { transform: none; }
+  .card:hover::after { opacity: 0; }
+  .card:hover .repo-link span { transform: none; }
+  .card:active { transform: translateY(-1px); }
+}
+
+/* a slow drift of colour behind the hero and the case-study heading */
+@keyframes drift {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1.06); }
+  50%  { transform: translate3d(3%, 2%, 0) scale(1.1); }
+  100% { transform: translate3d(-3%, -2%, 0) scale(1.06); }
+}
+
+.hero::after,
+.case-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  background:
+    radial-gradient(38% 45% at 28% 32%, var(--hero-glow), transparent 70%),
+    radial-gradient(34% 40% at 72% 64%, var(--hero-glow), transparent 72%);
+  animation: drift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.case-head { position: relative; }
+.case-head > * { position: relative; z-index: 1; }
+
+/* the sticky header gets a little shorter once you are reading */
+.header-inner { transition: height 0.22s ease; }
+.site-header.is-stuck .header-inner { height: 52px; }
+.brand { transition: font-size 0.22s ease; }
+.site-header.is-stuck .brand { font-size: 0.94rem; }
+
+/* same-origin page changes cross-fade where the browser supports it */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::after,
+  .case-head::after { animation: none; }
+  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .repo-link span { transition: none; }
+  .header-inner,
+  .brand { transition: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}

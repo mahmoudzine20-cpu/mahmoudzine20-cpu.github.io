@@ -30,6 +30,12 @@
       }
     } catch (e) {}
   })();
+  /* If the shared script never arrives, fall back to static content. */
+  window.addEventListener('load', function () {
+    if (!document.documentElement.hasAttribute('data-motion-ready')) {
+      document.documentElement.classList.remove('js');
+    }
+  });
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
@@ -67,37 +73,38 @@
       </button>
     </div>
   </div>
+  <span class="read-progress" aria-hidden="true"></span>
 </header>
 
 <main id="top">
 
   <section class="wrap section case-head">
-    <p class="eyebrow">Case study &middot; Power BI and SQL</p>
-    <h1>Pizza Sales Dashboard (Power BI + SQL)</h1>
-    <p class="lede">A two-page Power BI report where the aggregation is 17 T-SQL views, so every visual reads a query that has already done the grouping, the ranking or the percentage.</p>
-    <div class="case-actions">
+    <p class="eyebrow" data-reveal>Case study &middot; Power BI and SQL</p>
+    <h1 data-reveal>Pizza Sales Dashboard (Power BI + SQL)</h1>
+    <p class="lede" data-reveal>A two-page Power BI report where the aggregation is 17 T-SQL views, so every visual reads a query that has already done the grouping, the ranking or the percentage.</p>
+    <div class="case-actions" data-reveal>
       <a class="btn" href="https://github.com/mahmoudzine20-cpu/Pizza-Sales-PowerBI-SQL-Dashboard" target="_blank" rel="noopener">View repository</a>
       <a class="btn btn-ghost" href="index.html#projects">All projects</a>
     </div>
   </section>
 
   <section class="wrap section">
-    <figure class="case-figure">
+    <figure class="case-figure" data-reveal>
       <img src="assets/pizza-sales-powerbi.jpg" alt="Pizza sales dashboard home page: KPI cards for revenue, average order value, pizzas sold, orders and pizzas per order, a weekday column chart, a monthly line chart, category and size donuts and a category funnel." width="700" height="464" fetchpriority="high">
       <figcaption>The Home page. Every visual reads a view; nothing is grouped inside the report.</figcaption>
     </figure>
   </section>
 
   <section class="wrap section">
-    <h2>The finding</h2>
-    <p class="case-lead">Revenue is split evenly across the four pizza categories (23.68% to 26.91%), and the best seller earns almost four times the worst (43.43K against 11.59K).</p>
-    <p class="case-text">An even split across categories means no category is the business, so the interesting question moves to which individual pizzas carry a category and which ones drag it. That is what the second page answers, ranking the top and bottom five by revenue, by quantity sold and by order count.</p>
-    <p class="case-text">The design is deliberately SQL first. Each visual reads a view that has already done its own grouping, so the report stays thin and the same numbers can be checked or reused by anyone with access to the database.</p>
+    <h2 data-reveal>The finding</h2>
+    <p class="case-lead" data-reveal>Revenue is split evenly across the four pizza categories (23.68% to 26.91%), and the best seller earns almost four times the worst (43.43K against 11.59K).</p>
+    <p class="case-text" data-reveal>An even split across categories means no category is the business, so the interesting question moves to which individual pizzas carry a category and which ones drag it. That is what the second page answers, ranking the top and bottom five by revenue, by quantity sold and by order count.</p>
+    <p class="case-text" data-reveal>The design is deliberately SQL first. Each visual reads a view that has already done its own grouping, so the report stays thin and the same numbers can be checked or reused by anyone with access to the database.</p>
   </section>
 
   <section class="wrap section section--tint">
-    <h2>Key numbers</h2>
-    <div class="stats">
+    <h2 data-reveal>Key numbers</h2>
+    <div class="stats" data-reveal>
       <div class="stat">
         <span class="stat-num">817.86K</span>
         <span class="stat-label">total revenue across 21K orders</span>
@@ -111,7 +118,7 @@
         <span class="stat-label">average order value, calculated as revenue over distinct orders</span>
       </div>
     </div>
-    <div class="stats">
+    <div class="stats" data-reveal>
       <div class="stat">
         <span class="stat-num">23.68-26.91%</span>
         <span class="stat-label">share of revenue taken by each of the four categories, even enough that none carries the business</span>
@@ -128,13 +135,13 @@
   </section>
 
   <section class="wrap section">
-    <h2>How it was built</h2>
-    <ul class="story">
+    <h2 data-reveal>How it was built</h2>
+    <ul class="story" data-reveal>
       <li><span class="story-label">Problem</span>A pizza shop's order data needed the questions a manager asks first, and the aggregation had to be reusable rather than rebuilt inside the report where nobody else could check it.</li>
       <li><span class="story-label">What I did</span>Wrote the whole aggregation layer as 17 T-SQL views in SQL Server: five KPIs, weekday and month trends, share of total by category and size, and top and bottom five by revenue, quantity and orders. Then built a two-page Power BI report (Home and Best/Worst Sellers) that only reads those views, with a category slicer and page navigation.</li>
       <li><span class="story-label">Result</span>Shows 817.86K in revenue across 21K orders and 50K pizzas, split evenly across the categories, with the Thai Chicken Pizza leading at 43.43K against the Brie Carre at 11.59K and Classic selling the most units.</li>
     </ul>
-    <ul class="tools">
+    <ul class="tools" data-reveal>
       <li>Power BI</li>
       <li>SQL Server</li>
       <li>T-SQL views</li>
@@ -143,9 +150,9 @@
   </section>
 
   <section class="wrap section">
-    <h2>The second page</h2>
+    <h2 data-reveal>The second page</h2>
     <div class="case-gallery">
-      <figure class="case-figure">
+      <figure class="case-figure" data-reveal>
         <img src="assets/pizza-best-worst.jpg" alt="Best and worst sellers page with six funnel charts ranking pizzas by revenue, quantity sold and order count." width="690" height="396" loading="lazy">
         <figcaption>Top five and bottom five by revenue, by quantity and by orders, with the five KPIs kept in view.</figcaption>
       </figure>
@@ -153,10 +160,10 @@
   </section>
 
   <section class="wrap section">
-    <h2>Data and model</h2>
-    <p class="case-text">One table, pizza_sales, in a database called [pizza sales]; the views do the rest. Every view is CREATE OR ALTER, so the script can be re-run on a database that already has them, and the trend views return a sort key next to a readable label so the charts sort chronologically.</p>
-    <p class="case-text">The model is one table per view, 17 in total, with no star schema and no DAX measure layer. That is fast and traceable for a fixed report, and it is a stated limitation rather than an oversight: the top five views always return five rows, and the percentage views are calculated over the whole table, so they do not move with the category slicer. The source dataset is not included in the repository.</p>
-    <div class="case-actions">
+    <h2 data-reveal>Data and model</h2>
+    <p class="case-text" data-reveal>One table, pizza_sales, in a database called [pizza sales]; the views do the rest. Every view is CREATE OR ALTER, so the script can be re-run on a database that already has them, and the trend views return a sort key next to a readable label so the charts sort chronologically.</p>
+    <p class="case-text" data-reveal>The model is one table per view, 17 in total, with no star schema and no DAX measure layer. That is fast and traceable for a fixed report, and it is a stated limitation rather than an oversight: the top five views always return five rows, and the percentage views are calculated over the whole table, so they do not move with the category slicer. The source dataset is not included in the repository.</p>
+    <div class="case-actions" data-reveal>
       <a class="btn" href="https://github.com/mahmoudzine20-cpu/Pizza-Sales-PowerBI-SQL-Dashboard" target="_blank" rel="noopener">Report, SQL and screenshots on GitHub</a>
     </div>
   </section>
@@ -169,52 +176,7 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('theme-toggle');
-    function isLight() { return root.getAttribute('data-theme') === 'light'; }
-    function syncLabel() {
-      if (btn) btn.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
-    }
-    if (btn) {
-      syncLabel();
-      btn.addEventListener('click', function () {
-        if (isLight()) {
-          root.removeAttribute('data-theme');
-          try { localStorage.setItem('theme', 'dark'); } catch (e) {}
-        } else {
-          root.setAttribute('data-theme', 'light');
-          try { localStorage.setItem('theme', 'light'); } catch (e) {}
-        }
-        syncLabel();
-      });
-    }
+<script src="site.js" defer></script>
 
-    var header = document.querySelector('.site-header');
-    var nav = document.getElementById('site-nav');
-    var navBtn = document.getElementById('nav-toggle');
-    function setNav(open) {
-      if (!header || !nav || !navBtn) return;
-      header.classList.toggle('nav-open', open);
-      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    }
-    if (nav && navBtn) {
-      navBtn.addEventListener('click', function () {
-        setNav(!header.classList.contains('nav-open'));
-      });
-      nav.addEventListener('click', function (ev) {
-        if (ev.target.tagName === 'A') setNav(false);
-      });
-      document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape') setNav(false);
-      });
-      window.addEventListener('resize', function () {
-        if (window.innerWidth > 620) setNav(false);
-      });
-    }
-  })();
-</script>
 </body>
 </html>
